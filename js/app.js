@@ -1,0 +1,1 @@
+console.log("NEXTRIP AI is running!");

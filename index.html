@@ -1,27 +1,175 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NEXTRIP AI - Your smart travel planner">
+
     <title>NEXTRIP AI | Smart Travel Planner</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <header>
-    <h1>Welcome to NEXTRIP AI</h1>
-    <p>Explore smarter. Plan better. Travel further.</p>
-    </header>
+    <!-- Main Dashboard -->
+    <div class="dashboard">
 
-    <main>
-        <section>
-            <h2>Your Next Adventure Starts Here</h2>
-            <p>Plan your perfect trip with NEXTRIP AI.</p>
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-            <button>Start Planning</button>
-        </section>
-    </main>
+            <div class="logo">
+                <h2>NEXTRIP <span>AI</span></h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Explore</a>
+                <a href="#" class="nav-link">My Trips</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+                <h3>Dashboard</h3>
+                <p>Welcome back, Traveler!</p>
+            </header>
+
+
+            <!-- Hero Section -->
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <p class="hero-label">YOUR JOURNEY STARTS HERE</p>
+
+                    <h1>Discover Your Next
+                        <span>Adventure</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Plan unforgettable journeys with your
+                        personal smart travel planner.
+                    </p>
+
+                    <button class="primary-btn">
+                        Start Planning
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Destinations -->
+           
+<!-- Popular Destinations -->
+<section class="destinations">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">FIND YOUR NEXT ESCAPE</p>
+            <h2>Popular Destinations</h2>
+        </div>
+
+        <a href="#" class="view-all">View All</a>
+    </div>
+
+    <div class="destination-grid">
+
+        <!-- Goa Card -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img src="assets/images/goa.jpg"
+                     alt="Beautiful beaches in Goa">
+                <span class="destination-tag">Beach Escape</span>
+            </div>
+
+            <div class="destination-info">
+                <p class="destination-location">India</p>
+                <h3>Goa</h3>
+                <p class="destination-description">
+                    Explore golden beaches and beautiful sunsets.
+                </p>
+
+                <div class="destination-bottom">
+                    <p>From <strong>₹8,000</strong></p>
+                    <button class="explore-btn">Explore</button>
+                </div>
+            </div>
+
+        </article>
+
+
+        <!-- Manali Card -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img src="assets/images/manali.jpg"
+                     alt="Snow-covered mountains in Manali">
+                <span class="destination-tag">Mountain Escape</span>
+            </div>
+
+            <div class="destination-info">
+                <p class="destination-location">Himachal Pradesh, India</p>
+                <h3>Manali</h3>
+                <p class="destination-description">
+                    Experience mountains, snow and adventure.
+                </p>
+
+                <div class="destination-bottom">
+                    <p>From <strong>₹12,000</strong></p>
+                    <button class="explore-btn">Explore</button>
+                </div>
+            </div>
+
+        </article>
+
+
+        <!-- Jaipur Card -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img src="assets/images/jaipur.jpg"
+                     alt="Historic architecture in Jaipur">
+                <span class="destination-tag">Cultural Escape</span>
+            </div>
+
+            <div class="destination-info">
+                <p class="destination-location">Rajasthan, India</p>
+                <h3>Jaipur</h3>
+                <p class="destination-description">
+                    Discover royal palaces and rich heritage.
+                </p>
+
+                <div class="destination-bottom">
+                    <p>From <strong>₹6,000</strong></p>
+                    <button class="explore-btn">Explore</button>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript Connection -->
+    <script src="js/app.js"></script>
 
 </body>
 </html>

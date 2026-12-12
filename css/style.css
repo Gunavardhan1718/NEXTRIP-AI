@@ -1,0 +1,393 @@
+body {
+    background-color: #080B16;
+    color: white;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main Page */
+body {
+    background-color: #080B16;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: #101526;
+    padding: 30px 20px;
+    border-right: 1px solid #252D42;
+}
+
+.logo {
+    font-size: 20px;
+    margin-bottom: 50px;
+}
+
+.logo span {
+    color: #9B72FF;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #9AA4B8;
+    padding: 13px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #252044;
+    color: #B99AFF;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 35px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar p {
+    color: #9AA4B8;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 300px;
+    padding: 45px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        120deg,
+        #292052,
+        #172A48,
+        #101526
+    );
+
+    border: 1px solid #38345D;
+    display: flex;
+    align-items: center;
+}
+
+.hero-label {
+    color: #B99AFF;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #A98AFF;
+}
+
+.hero-description {
+    color: #B0B8CA;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Button */
+.primary-btn {
+    background: linear-gradient(90deg, #8355F6, #B16AFF);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Destinations */
+.destinations {
+    margin-top: 40px;
+}
+
+.destinations h2 {
+    margin-bottom: 20px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.destination-card {
+    background-color: #141B2D;
+    border: 1px solid #252D42;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    border-color: #916BFF;
+}
+
+.destination-card h3 {
+    margin-bottom: 10px;
+}
+
+.destination-card p {
+    color: #9AA4B8;
+}
+/* Tablet Responsive Design */
+
+@media (max-width: 1024px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid #252D42;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-link {
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 25px;
+        min-height: 280px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Destination Section */
+
+.destinations {
+    margin-top: 45px;
+}
+
+/* Section Heading */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-label {
+    color: #A98AFF;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.view-all {
+    color: #B99AFF;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Destination Grid */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Destination Card */
+
+.destination-card {
+    background: #141B2D;
+    border: 1px solid #252D42;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    border-color: #916BFF;
+    box-shadow: 0 12px 30px rgba(115, 75, 220, 0.15);
+}
+
+/* Image Container */
+
+.destination-image {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+}
+
+.destination-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.destination-card:hover .destination-image img {
+    transform: scale(1.08);
+}
+
+/* Destination Tag */
+
+.destination-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 18, 35, 0.85);
+    color: #D3C3FF;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    backdrop-filter: blur(10px);
+}
+
+/* Destination Information */
+
+.destination-info {
+    padding: 20px;
+}
+
+.destination-location {
+    color: #929CB2;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.destination-info h3 {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.destination-description {
+    color: #AAB2C4;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+/* Bottom Row */
+
+.destination-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.destination-bottom p {
+    color: #AAB2C4;
+    font-size: 12px;
+}
+
+.destination-bottom strong {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+/* Explore Button */
+
+.explore-btn {
+    background: #292044;
+    color: #C5ADFF;
+    border: 1px solid #59418B;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: #8155E8;
+    color: white;
+}
