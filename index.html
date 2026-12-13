@@ -163,6 +163,89 @@
 
 </section>
 
+<!-- Trip Planner -->
+<section class="planner" id="planner">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">PLAN YOUR JOURNEY</p>
+            <h2>Create Your Dream Trip</h2>
+        </div>
+    </div>
+
+    <form id="tripForm" class="planner-form">
+
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination"
+                placeholder="Where do you want to go?" required>
+        </div>
+
+        <div class="form-group">
+            <label for="origin">Starting Location</label>
+            <input type="text" id="origin"
+                placeholder="Enter your city" required>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="days">Trip Duration</label>
+                <input type="number" id="days"
+                    min="1" max="30" value="3" required>
+            </div>
+
+            <div class="form-group">
+                <label for="travelers">Travelers</label>
+                <input type="number" id="travelers"
+                    min="1" max="20" value="2" required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="travelType">Travel Type</label>
+            <select id="travelType">
+                <option value="Adventure">Adventure</option>
+                <option value="Relaxation">Relaxation</option>
+                <option value="Family">Family</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Romantic">Romantic</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="budget">Total Budget (₹)</label>
+            <input type="number" id="budget"
+                min="1" placeholder="Enter your budget" required>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Generate My Trip ✨
+        </button>
+
+    </form>
+
+    <div id="tripResult" class="trip-result" aria-live="polite"></div>
+
+</section>
+<!-- Saved Trips -->
+<section class="saved-section" id="my-trips">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">YOUR COLLECTION</p>
+            <h2>My Saved Trips</h2>
+        </div>
+        <span id="savedCount" class="saved-count">0 trips</span>
+    </div>
+
+    <div id="savedTrips" class="saved-trips">
+        <p class="empty-state">No saved trips yet. Create your first trip!</p>
+    </div>
+</section>
+
+
+
 
         </main>
 
