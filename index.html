@@ -245,6 +245,77 @@
 </section>
 
 
+<!-- NEXTRIP AI ACCOUNT SECTION -->
+
+<section class="auth-section" id="account">
+
+    <div id="loggedOut">
+        <p class="section-label">WELCOME TO NEXTRIP AI</p>
+        <h2>Your Travel Account</h2>
+        <p>Create an account or sign in to get started.</p>
+
+        <div class="auth-grid">
+
+            <!-- SIGN UP -->
+            <form id="signupForm" class="auth-card">
+                <h3>Create Account</h3>
+
+                <label for="signupName">Full Name</label>
+                <input id="signupName" type="text"
+                    placeholder="Your name" required>
+
+                <label for="signupEmail">Email</label>
+                <input id="signupEmail" type="email"
+                    placeholder="Your email" required>
+
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password"
+                    minlength="6" placeholder="Minimum 6 characters"
+                    required>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- LOGIN -->
+            <form id="loginForm" class="auth-card">
+                <h3>Welcome Back</h3>
+
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email"
+                    placeholder="Your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password"
+                    placeholder="Your password" required>
+
+                <button type="submit" class="primary-btn">
+                    Login
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- LOGGED IN DASHBOARD -->
+    <div id="loggedIn" hidden>
+        <h2>Welcome, <span id="userName"></span>! ✈️</h2>
+        <p>You are successfully logged in to NEXTRIP AI.</p>
+
+        <p id="userEmail"></p>
+
+        <button id="logoutBtn" class="primary-btn">
+            Logout
+        </button>
+    </div>
+
+    <p id="authMessage" role="status" aria-live="polite"></p>
+
+</section>
+
+
+
 
 
         </main>
