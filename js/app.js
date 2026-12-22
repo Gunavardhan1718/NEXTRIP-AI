@@ -383,3 +383,91 @@ savedTripsContainer.addEventListener("click", function(event) {
 // ==========================================
 
 renderSavedTrips();
+
+// ===================================
+// NEXTRIP AI UPCOMING TRIPS SIDEBAR
+// ===================================
+
+const upcomingImages = {
+    goa: "assets/images/goa.jpg",
+    manali: "assets/images/manali.jpg",
+    jaipur: "assets/images/jaipur.jpg"
+};
+
+function getDestinationImage(destination) {
+
+    const place = destination.toLowerCase().trim();
+
+    if (place.includes("goa")) {
+        return upcomingImages.goa;
+    }
+
+    if (place.includes("manali")) {
+        return upcomingImages.manali;
+    }
+
+    if (place.includes("jaipur")) {
+        return upcomingImages.jaipur;
+    }
+
+    return "assets/images/goa.jpg";
+}
+
+function displayUpcomingTrips(trips) {
+
+    const container =
+        document.getElementById("upcomingTripsList");
+
+    const count =
+        document.getElementById("upcomingCount");
+
+    if (!container || !count) return;
+
+    // Only show future or today's trips
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const upcoming = trips.filter(trip => {
+        if (!trip.date) return true;
+
+        const date = new Date(trip.date + "T00:00:00");
+
+        return !isNaN(date.getTime()) && date >= today;
+    });
+
+    count.textContent = upcoming.length;
+
+    if (upcoming.length === 0) {
+        container.innerHTML = `
+            <p class="empty-upcoming">
+                No upcoming trips yet.
+            </p>
+        `;
+        return;
+    }
+
+    container.innerHTML = upcoming.map(trip => {
+
+        const image = getDestinationImage(trip.destination);
+
+        return `
+            <div class="upcoming-trip-card">
+
+                <img src="${image}"
+                     alt="${escapeHTML(trip.destination)}">
+
+                <div class="upcoming-trip-details">
+
+                    <h4>${escapeHTML(trip.destination)}</h4>
+
+                    <p>📅 ${escapeHTML(trip.date || "Date not set")}</p>
+
+                    <p>₹${Number(trip.budget || 0).toLocaleString("en-IN")}</p>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}

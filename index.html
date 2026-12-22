@@ -18,20 +18,55 @@
     <div class="dashboard">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
+        
+<aside class="sidebar">
 
-            <div class="logo">
-                <h2>NEXTRIP <span>AI</span></h2>
-            </div>
+    <div class="logo">
+        <h2>✈ NEXTRIP <span>AI</span></h2>
+    </div>
 
-            <nav class="navigation">
-                <a href="#" class="nav-link active">Dashboard</a>
-                <a href="#" class="nav-link">Explore</a>
-                <a href="#" class="nav-link">My Trips</a>
-                <a href="#" class="nav-link">Settings</a>
-            </nav>
+    <p class="sidebar-heading">MAIN MENU</p>
 
-        </aside>
+    <nav class="navigation">
+        <a href="#" class="nav-link active">🏠 Dashboard</a>
+        <a href="#destinations" class="nav-link">🌍 Explore</a>
+        <a href="#planner" class="nav-link">✈ Plan a Trip</a>
+        <a href="#my-trips" class="nav-link">🧳 My Trips</a>
+        <a href="#account" class="nav-link">⚙ Settings</a>
+    </nav>
+
+    <!-- UPCOMING TRIPS -->
+    <div class="upcoming-trips">
+
+        <div class="upcoming-header">
+            <h3>Upcoming Trips</h3>
+            <span id="upcomingCount">0</span>
+        </div>
+
+        <div id="upcomingTripsList">
+
+            <p class="empty-upcoming">
+                No upcoming trips yet.
+            </p>
+
+        </div>
+
+        <a href="#planner" class="add-trip-btn">
+            + Add New Trip
+        </a>
+
+    </div>
+
+    <div class="sidebar-profile">
+        <div class="profile-icon">T</div>
+        <div>
+            <h4>Traveler</h4>
+            <p>Travel Explorer</p>
+        </div>
+    </div>
+
+</aside>
+
 
 
         <!-- Main Content -->
