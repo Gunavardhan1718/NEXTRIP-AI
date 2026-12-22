@@ -890,3 +890,316 @@ select:focus-visible {
         min-height: 100vh;
     }
 }
+
+/* Modern visual system */
+:root {
+    --ink: #0e1530;
+    --navy: #11182d;
+    --panel: #171f36;
+    --panel-soft: #1d2640;
+    --line: rgba(169, 181, 214, 0.14);
+    --muted: #aeb6c9;
+    --text: #f7f8fc;
+    --violet: #9d88ff;
+    --violet-bright: #bdaeff;
+    --cyan: #70d8cf;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at 78% 8%, rgba(89, 117, 180, 0.12), transparent 24rem),
+        linear-gradient(145deg, #090d1b 0%, #0d1324 58%, #09101f 100%);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.dashboard {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    width: 235px;
+    height: 100vh;
+    padding: 26px 18px;
+    background: rgba(12, 17, 34, 0.96);
+    border-right: 1px solid var(--line);
+}
+
+.logo {
+    margin: 0 8px 34px;
+}
+
+.logo h2 {
+    font-size: 17px;
+    letter-spacing: 0;
+}
+
+.navigation {
+    gap: 7px;
+}
+
+.nav-link {
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(90deg, rgba(157, 136, 255, 0.16), rgba(157, 136, 255, 0.05));
+    border-color: rgba(189, 174, 255, 0.16);
+}
+
+.main-content {
+    max-width: 1240px;
+    padding: 26px 34px 60px;
+}
+
+.topbar {
+    height: 48px;
+    margin-bottom: 18px;
+}
+
+.topbar h3 {
+    font-size: 18px;
+}
+
+.topbar p {
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 280px;
+    padding: 38px 42px;
+    border: 1px solid rgba(189, 174, 255, 0.16);
+    border-radius: 14px;
+    background:
+        linear-gradient(90deg, rgba(18, 24, 44, 0.96) 0%, rgba(32, 37, 68, 0.82) 52%, rgba(24, 52, 65, 0.3) 100%),
+        url("../assets/images/manali.jpg") right center / cover no-repeat;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+}
+
+.hero-content {
+    max-width: 590px;
+}
+
+.hero-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.hero h1 {
+    max-width: 520px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 4.2vw, 58px);
+    line-height: 1.02;
+    letter-spacing: 0;
+}
+
+.hero-description {
+    max-width: 480px;
+    font-size: 14px;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    border-radius: 8px;
+    background: var(--violet);
+    color: #0d1020;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(157, 136, 255, 0.18);
+}
+
+.primary-btn:hover {
+    background: var(--violet-bright);
+    transform: translateY(-2px);
+}
+
+.destinations,
+.planner,
+.saved-section,
+.auth-section {
+    scroll-margin-top: 24px;
+}
+
+.section-heading {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2,
+.auth-section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: 0;
+}
+
+.destination-grid {
+    gap: 16px;
+}
+
+.destination-card {
+    border-radius: 10px;
+    background: var(--panel);
+}
+
+.destination-image {
+    height: 205px;
+}
+
+.destination-tag {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+.destination-info {
+    padding: 17px;
+}
+
+.destination-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+}
+
+.destination-description {
+    min-height: 44px;
+}
+
+.explore-btn {
+    border-radius: 7px;
+}
+
+.planner,
+.auth-section,
+.trip-preview {
+    border-radius: 12px;
+    background: rgba(20, 27, 45, 0.92);
+}
+
+.form-group input,
+.form-group select,
+.auth-card input {
+    border-radius: 7px;
+    background: #0d1324;
+}
+
+.saved-trip-card,
+.itinerary-day,
+.auth-card {
+    border-radius: 10px;
+}
+
+.saved-trip-card,
+.auth-card,
+.itinerary-day {
+    background: #151d31;
+}
+
+.upcoming-trips {
+    padding-top: 4px;
+}
+
+.upcoming-trip-card {
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.upcoming-trip-card:hover {
+    border-color: rgba(112, 216, 207, 0.18);
+}
+
+.sidebar-profile {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .hero {
+        background:
+            linear-gradient(90deg, rgba(18, 24, 44, 0.97) 0%, rgba(32, 37, 68, 0.88) 68%, rgba(24, 52, 65, 0.45) 100%),
+            url("../assets/images/manali.jpg") right center / cover no-repeat;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .logo {
+        margin: 0 4px 12px;
+    }
+
+    .sidebar-heading,
+    .upcoming-trips,
+    .sidebar-profile {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .main-content {
+        max-width: none;
+        padding: 18px 16px 40px;
+    }
+
+    .topbar {
+        height: auto;
+        margin-bottom: 14px;
+    }
+
+    .hero {
+        min-height: 240px;
+        padding: 26px 24px;
+        background:
+            linear-gradient(90deg, rgba(18, 24, 44, 0.94) 0%, rgba(32, 37, 68, 0.72) 100%),
+            url("../assets/images/manali.jpg") right center / cover no-repeat;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        max-width: 330px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

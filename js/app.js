@@ -308,6 +308,7 @@ tripResult.addEventListener("click", function(event) {
     event.target.textContent = "✓ Trip Saved";
 
     renderSavedTrips();
+    displayUpcomingTrips(trips);
 });
 
 // ==========================================
@@ -376,6 +377,7 @@ savedTripsContainer.addEventListener("click", function(event) {
 
     saveTrips(updatedTrips);
     renderSavedTrips();
+    displayUpcomingTrips(updatedTrips);
 });
 
 // ==========================================
@@ -471,3 +473,128 @@ function displayUpcomingTrips(trips) {
 
     }).join("");
 }
+
+// ===================================
+// PAGE INTERACTIONS
+// ===================================
+
+const startPlanningBtn = document.querySelector("#startPlanningBtn");
+const destinationInput = document.querySelector("#destination");
+
+if (startPlanningBtn) {
+    startPlanningBtn.addEventListener("click", () => {
+        document.querySelector("#planner").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+        setTimeout(() => destinationInput?.focus(), 500);
+    });
+}
+
+document.querySelectorAll(".explore-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const card = button.closest(".destination-card");
+        const destination = card?.querySelector("h3")?.textContent.trim();
+
+        if (destination && destinationInput) {
+            destinationInput.value = destination;
+            document.querySelector("#planner").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+            setTimeout(() => destinationInput.focus(), 500);
+        }
+    });
+});
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelector(".nav-link.active")?.classList.remove("active");
+        link.classList.add("active");
+    });
+});
+
+// Keep saved trips visible in the upcoming section.
+displayUpcomingTrips(getSavedTrips());
+
+// ===================================
+// LOCAL ACCOUNT STATE
+// ===================================
+
+const ACCOUNT_KEY = "nextrip_account";
+const SESSION_KEY = "nextrip_session";
+const signupForm = document.querySelector("#signupForm");
+const loginForm = document.querySelector("#loginForm");
+const loggedOut = document.querySelector("#loggedOut");
+const loggedIn = document.querySelector("#loggedIn");
+const authMessage = document.querySelector("#authMessage");
+
+function showSession(account) {
+    if (!account) {
+        loggedOut.hidden = false;
+        loggedIn.hidden = true;
+        return;
+    }
+
+    loggedOut.hidden = true;
+    loggedIn.hidden = false;
+    document.querySelector("#userName").textContent = account.name;
+    document.querySelector("#userEmail").textContent = account.email;
+}
+
+function readAccount() {
+    try {
+        return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+    } catch {
+        return null;
+    }
+}
+
+const activeEmail = localStorage.getItem(SESSION_KEY);
+showSession(activeEmail ? readAccount() : null);
+
+if (signupForm) {
+    signupForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const account = {
+            name: document.querySelector("#signupName").value.trim(),
+            email: document.querySelector("#signupEmail").value.trim().toLowerCase(),
+            password: document.querySelector("#signupPassword").value
+        };
+
+        if (!account.name || account.password.length < 6) return;
+
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        localStorage.setItem(SESSION_KEY, account.email);
+        authMessage.textContent = "Account created successfully.";
+        showSession(account);
+        signupForm.reset();
+    });
+}
+
+if (loginForm) {
+    loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const email = document.querySelector("#loginEmail").value.trim().toLowerCase();
+        const password = document.querySelector("#loginPassword").value;
+        const account = readAccount();
+
+        if (!account || account.email !== email || account.password !== password) {
+            authMessage.textContent = "The email or password is incorrect.";
+            return;
+        }
+
+        localStorage.setItem(SESSION_KEY, email);
+        authMessage.textContent = "Welcome back.";
+        showSession(account);
+        loginForm.reset();
+    });
+}
+
+document.querySelector("#logoutBtn")?.addEventListener("click", () => {
+    localStorage.removeItem(SESSION_KEY);
+    authMessage.textContent = "You have been logged out.";
+    showSession(null);
+});
