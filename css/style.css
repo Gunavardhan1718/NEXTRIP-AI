@@ -1017,6 +1017,7 @@ body {
     background: var(--violet);
     color: #0d1020;
     font-weight: 800;
+    text-decoration: none;
     box-shadow: 0 10px 24px rgba(157, 136, 255, 0.18);
 }
 
@@ -1025,10 +1026,16 @@ body {
     transform: translateY(-2px);
 }
 
+.best-places {
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
 .destinations,
 .planner,
 .saved-section,
-.auth-section {
+.auth-section,
+.best-places {
     scroll-margin-top: 24px;
 }
 
