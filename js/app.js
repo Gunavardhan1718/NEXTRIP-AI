@@ -507,6 +507,52 @@ document.querySelectorAll(".explore-btn").forEach(button => {
     });
 });
 
+const FAVORITES_KEY = "nextrip_favorites";
+
+function getFavorites() {
+    try {
+        const favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY));
+        return Array.isArray(favorites) ? favorites : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveFavorites(favorites) {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+}
+
+function updateFavoriteButton(button, isFavorite, destination) {
+    button.textContent = isFavorite ? "♥" : "♡";
+    button.setAttribute("aria-pressed", String(isFavorite));
+    button.setAttribute(
+        "aria-label",
+        `${isFavorite ? "Remove" : "Add"} ${destination} ${isFavorite ? "from" : "to"} favorites`
+    );
+}
+
+document.querySelectorAll(".favorite-btn").forEach(button => {
+    const card = button.closest(".destination-card");
+    const destination = card?.querySelector("h3")?.textContent.trim();
+
+    if (!destination) return;
+
+    let favorites = getFavorites();
+    updateFavoriteButton(button, favorites.includes(destination), destination);
+
+    button.addEventListener("click", () => {
+        favorites = getFavorites();
+        const isFavorite = favorites.includes(destination);
+
+        favorites = isFavorite
+            ? favorites.filter(place => place !== destination)
+            : [...favorites, destination];
+
+        saveFavorites(favorites);
+        updateFavoriteButton(button, !isFavorite, destination);
+    });
+});
+
 document.querySelectorAll(".nav-link").forEach(link => {
     link.addEventListener("click", () => {
         document.querySelector(".nav-link.active")?.classList.remove("active");

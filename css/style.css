@@ -1072,6 +1072,32 @@ body {
     padding: 17px;
 }
 
+.destination-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.favorite-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #4B3B75;
+    border-radius: 8px;
+    background: #171D32;
+    color: #E7DFFF;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.favorite-btn:hover,
+.favorite-btn[aria-pressed="true"] {
+    border-color: #B99AFF;
+    background: #7C5AF3;
+    color: white;
+}
+
 .destination-info h3 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 20px;
