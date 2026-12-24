@@ -12,6 +12,39 @@ const STORAGE_KEY = "nextrip_saved_trips";
 
 let currentTrip = null;
 
+// Reveal page sections and destination cards as they enter the viewport.
+const motionTargets = document.querySelectorAll(
+    ".hero, .main-content > section, .destination-card, .auth-card"
+);
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const motionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    motionTargets.forEach(element => {
+        const siblings = Array.from(element.parentElement.children)
+            .filter(sibling => sibling.matches(".destination-card, .auth-card"));
+        const delay = siblings.includes(element)
+            ? Math.min(siblings.indexOf(element), 2) * 100
+            : 0;
+
+        element.style.setProperty("--motion-delay", `${delay}ms`);
+        element.classList.add("motion-reveal");
+        motionObserver.observe(element);
+    });
+}
+
 // ==========================================
 // 1. HELPER FUNCTIONS
 // ==========================================
@@ -506,7 +539,7 @@ document.querySelectorAll(".explore-btn").forEach(button => {
         }
     });
 });
-
+d
 const FAVORITES_KEY = "nextrip_favorites";
 
 function getFavorites() {

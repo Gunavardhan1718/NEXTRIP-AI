@@ -840,6 +840,28 @@ select:focus-visible {
     line-height: 1.8;
 }
 
+/* Scroll reveal motion */
+.motion-reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+        opacity 550ms ease var(--motion-delay, 0ms),
+        translate 550ms ease var(--motion-delay, 0ms);
+}
+
+.motion-reveal.is-visible {
+    opacity: 1;
+    translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .motion-reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
+
 .add-trip-btn {
     display: block;
     text-align: center;
