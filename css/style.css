@@ -1272,3 +1272,93 @@ body {
     }
 }
 
+.explore-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 280px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 22%, rgba(112, 216, 207, 0.42), transparent 28%),
+        radial-gradient(ellipse at 20% 100%, rgba(157, 136, 255, 0.42), transparent 45%),
+        linear-gradient(120deg, #171d3b, #252352, #124451, #171d3b);
+    background-size: 200% 200%;
+    animation: explore-color-shift 16s ease-in-out infinite;
+}
+
+.explore-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -110px;
+    right: 5%;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(189, 174, 255, 0.2), transparent 68%);
+    content: "";
+    animation: explore-glow-float 8s ease-in-out infinite;
+}
+
+.explore-hero h1 span {
+    background: linear-gradient(90deg, #bdaeff, #70d8cf, #ffd28c, #bdaeff);
+    background-size: 240% auto;
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+    animation: explore-text-shimmer 7s linear infinite;
+}
+
+.world-destinations .destination-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.world-destinations .destination-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.world-destinations .destination-description {
+    min-height: 64px;
+}
+
+.world-destinations .destination-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.world-destinations .destination-bottom p strong {
+    font-size: 12px;
+    color: var(--cyan);
+}
+
+.world-destinations .explore-btn {
+    flex-shrink: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@keyframes explore-color-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes explore-glow-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-20px, 18px, 0) scale(1.08); }
+}
+
+@keyframes explore-text-shimmer {
+    to { background-position: 240% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explore-hero,
+    .explore-hero::after,
+    .explore-hero h1 span {
+        animation: none;
+    }
+}
+
