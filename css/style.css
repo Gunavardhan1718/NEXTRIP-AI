@@ -1362,3 +1362,247 @@ body {
     }
 }
 
+.trips-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 270px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(112, 216, 207, 0.3), transparent 28%),
+        radial-gradient(ellipse at 18% 110%, rgba(157, 136, 255, 0.36), transparent 46%),
+        linear-gradient(120deg, #171d3b, #252352, #124451, #171d3b);
+    background-size: 200% 200%;
+    animation: trips-color-shift 16s ease-in-out infinite;
+}
+
+.trips-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -125px;
+    right: 7%;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(189, 174, 255, 0.18), transparent 68%);
+    content: "";
+}
+
+.trips-hero h1 span {
+    color: #70d8cf;
+}
+
+.trips-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.trips-secondary-link {
+    color: #d7d4ee;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration-color: rgba(215, 212, 238, 0.4);
+    text-underline-offset: 4px;
+}
+
+.trips-secondary-link:hover {
+    color: #70d8cf;
+}
+
+.trips-library {
+    margin-top: 40px;
+}
+
+.trips-library .saved-trips {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.trip-library-card {
+    flex-direction: column;
+    min-height: 260px;
+    gap: 22px;
+    padding: 22px;
+}
+
+.trip-library-details {
+    flex: 1;
+}
+
+.trip-library-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.trip-card-icon,
+.empty-trip-icon {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(189, 174, 255, 0.2);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(157, 136, 255, 0.2), rgba(112, 216, 207, 0.12));
+    color: #c8baff;
+    font-size: 20px;
+}
+
+.trip-library-heading .section-label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.trip-library-heading h3 {
+    margin: 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+}
+
+.trip-library-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.trip-library-meta p,
+.trip-library-footer p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    color: #929db2;
+    font-size: 11px;
+}
+
+.trip-library-meta strong {
+    overflow-wrap: anywhere;
+    color: #e5e8f1;
+    font-size: 13px;
+}
+
+.trip-library-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.trip-library-footer p strong {
+    color: #b99aff;
+    font-size: 16px;
+}
+
+.trip-library-footer .delete-trip-btn {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.trips-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 38px 20px;
+    border-style: solid;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(157, 136, 255, 0.12), transparent 60%),
+        #141b2d;
+}
+
+.trips-empty .empty-trip-icon {
+    flex-basis: 54px;
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+}
+
+.trips-empty h3 {
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+}
+
+.trips-empty p {
+    max-width: 380px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    line-height: 1.6;
+}
+
+.trips-empty .primary-btn {
+    margin-top: 4px;
+}
+
+.trip-inspiration {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 40px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(110deg, rgba(157, 136, 255, 0.1), rgba(112, 216, 207, 0.06));
+}
+
+.trip-inspiration h2 {
+    margin: 4px 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+}
+
+.trip-inspiration p:last-child {
+    color: #aab3c5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@keyframes trips-color-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media (max-width: 768px) {
+    .trips-hero {
+        min-height: 245px;
+        background:
+            linear-gradient(90deg, rgba(18, 24, 44, 0.94), rgba(32, 37, 68, 0.78)),
+            linear-gradient(120deg, #171d3b, #124451);
+    }
+
+    .trips-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .trip-library-card {
+        width: 100%;
+    }
+
+    .trip-library-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .trip-inspiration {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trips-hero {
+        animation: none;
+    }
+}
+
