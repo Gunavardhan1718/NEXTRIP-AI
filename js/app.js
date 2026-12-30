@@ -539,7 +539,7 @@ document.querySelectorAll(".explore-btn").forEach(button => {
         }
     });
 });
-d
+
 const FAVORITES_KEY = "nextrip_favorites";
 
 function getFavorites() {
